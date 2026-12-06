@@ -1,0 +1,4 @@
+// Build do projeto (raiz). Ajuste a versão do AGP conforme o seu Android Studio.
+plugins {
+    id 'com.android.application' version '8.7.3' apply false
+}

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Caça ao Tesouro Digital</string>
+
+    <!-- Splash / permissões -->
+    <string name="permissao_explicacao">Para explorar o mapa precisamos da sua localização. A câmera e o microfone são usados nos desafios.</string>
+    <string name="permissao_negada">Sem acesso à localização não é possível jogar. Conceda a permissão para continuar.</string>
+    <string name="btn_conceder">Conceder permissões</string>
+    <string name="btn_abrir_config">Abrir configurações</string>
+
+    <!-- Mapa -->
+    <string name="pontuacao_formato">Pontos: %1$d</string>
+    <string name="distancia_calculando">Distância: calculando…</string>
+    <string name="distancia_nenhuma">Distância: —</string>
+    <string name="distancia_metros">Distância: %1$d m</string>
+    <string name="distancia_km">Distância: %1$.1f km</string>
+    <string name="btn_iniciar_desafio">Iniciar desafio</string>
+    <string name="pista_inicial">Caminhe até o marcador laranja no mapa. O tesouro espera por você!</string>
+    <string name="jogo_concluido">Caçada concluída! 🏆</string>
+    <string name="pista_titulo">Pista desbloqueada!</string>
+    <string name="pista_mensagem">+%1$d pontos\n\n%2$s</string>
+    <string name="vitoria_titulo">Tesouro encontrado!</string>
+    <string name="vitoria_mensagem">Você completou a caçada com %1$d pontos. Parabéns, explorador!</string>
+    <string name="erro_carregar_rota">Não foi possível carregar a rota. Verifique sua conexão e tente novamente.</string>
+
+    <!-- Localização -->
+    <string name="erro_sem_permissao_localizacao">Permissão de localização não concedida.</string>
+    <string name="erro_localizacao">Não foi possível obter sua localização.</string>
+    <string name="erro_gps_indisponivel">Sinal de GPS indisponível. Vá para um local aberto e verifique se o GPS está ligado.</string>
+
+    <!-- Desafios -->
+    <string name="desafio_voltar">Voltar ao mapa</string>
+    <string name="desafio_sucesso">Desafio concluído! ✨</string>
+    <string name="erro_permissao_desafio">A permissão necessária para este desafio foi negada. Conceda-a nas configurações do aplicativo.</string>
+    <string name="erro_camera">Não foi possível iniciar a câmera.</string>
+    <string name="qr_aponte">Aponte a câmera para o QR Code escondido.</string>
+    <string name="qr_incorreto">Esse QR Code não é o certo. Continue procurando!</string>
+    <string name="bussola_azimute">Direção: %1$d° | Alvo: %2$d°</string>
+    <string name="bussola_gire">Segure o celular na horizontal e gire até a seta apontar para cima.</string>
+    <string name="bussola_alinhado">Alinhado! Segure firme…</string>
+    <string name="erro_sensor_rotacao">Seu aparelho não possui os sensores de rotação necessários (giroscópio/magnetômetro).</string>
+    <string name="mic_instrucao">Quebre o selo! Bata palmas ou assopre perto do microfone.</string>
+    <string name="mic_nivel">Nível: %1$d dB (meta: %2$d dB)</string>
+    <string name="erro_microfone_permissao">Permissão do microfone não concedida.</string>
+    <string name="erro_microfone_init">Não foi possível iniciar o microfone (ele pode estar em uso por outro app).</string>
+    <string name="erro_microfone_leitura">Falha ao ler o áudio do microfone.</string>
+</resources>

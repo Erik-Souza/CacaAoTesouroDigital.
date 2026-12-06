@@ -1,0 +1,41 @@
+{
+  "rota": "Trilha de Demonstração",
+  "checkpoints": [
+    {
+      "id": 1,
+      "nome": "Marco Zero",
+      "latitude": -20.735111,
+      "longitude": -46.625361,
+      "raioMetros": 20,
+      "tipoDesafio": "QR_CODE",
+      "instrucao": "Procure o QR Code escondido perto do marco e aponte a câmera para ele.",
+      "qrEsperado": "TESOURO-CP1-ALFA",
+      "pista": "O selo do primeiro baú se rompeu! Siga para o norte, onde as árvores mais altas guardam a próxima relíquia.",
+      "pontos": 100
+    },
+    {
+      "id": 2,
+      "nome": "Bosque das Relíquias",
+      "latitude": -20.743222,
+      "longitude": -46.629833,
+      "raioMetros": 20,
+      "tipoDesafio": "GIROSCOPIO",
+      "instrucao": "Use a Bússola Mágica: segure o celular na horizontal e gire até a seta apontar para o tesouro.",
+      "azimuteAlvo": 135,
+      "pista": "A bússola revelou o caminho! O último baú dorme onde o eco acorda os espíritos.",
+      "pontos": 150
+    },
+    {
+      "id": 3,
+      "nome": "Clareira do Eco",
+      "latitude": -20.733972,
+      "longitude": -46.604528,
+      "raioMetros": 20,
+      "tipoDesafio": "MICROFONE",
+      "instrucao": "Quebre o selo sonoro: bata palmas ou assopre forte no microfone!",
+      "limiteDecibeis": 75,
+      "pista": "O grande baú se abriu! Você encontrou o Tesouro Digital.",
+      "pontos": 250
+    }
+  ]
+}

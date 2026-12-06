@@ -1,0 +1,84 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Lê a chave do Google Maps de local.properties (arquivo que NÃO deve ir para o Git):
+//   MAPS_API_KEY=AIzaSy...
+def localProps = new Properties()
+def localFile = rootProject.file('local.properties')
+if (localFile.exists()) {
+    localFile.withInputStream { localProps.load(it) }
+}
+
+android {
+    namespace 'br.com.cacatesouro'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "br.com.cacatesouro"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+
+        // Injeta a chave no AndroidManifest.xml (${MAPS_API_KEY})
+        manifestPlaceholders = [MAPS_API_KEY: localProps.getProperty('MAPS_API_KEY', '')]
+
+        // Endpoint da API REST (rotas e ranking) - troque pelo seu servidor
+        buildConfigField "String", "API_BASE_URL", "\"https://api.exemplo.com/\""
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        viewBinding true
+        buildConfig true
+    }
+}
+
+dependencies {
+    // --- Base / UI ---
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.core:core:1.15.0'
+    implementation 'androidx.activity:activity:1.9.3'          // ActivityResultContracts + EdgeToEdge
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.0'
+    implementation 'com.google.android.material:material:1.12.0'
+
+    // --- MVVM (ViewModel + LiveData) ---
+    implementation 'androidx.lifecycle:lifecycle-viewmodel:2.8.7'
+    implementation 'androidx.lifecycle:lifecycle-livedata:2.8.7'
+
+    // --- GPS e Mapas ---
+    implementation 'com.google.android.gms:play-services-maps:19.0.0'
+    implementation 'com.google.android.gms:play-services-location:21.3.0'
+
+    // --- CameraX + ML Kit (leitura de QR Code) ---
+    def camerax = '1.4.0'
+    implementation "androidx.camera:camera-core:$camerax"
+    implementation "androidx.camera:camera-camera2:$camerax"
+    implementation "androidx.camera:camera-lifecycle:$camerax"
+    implementation "androidx.camera:camera-view:$camerax"
+    implementation 'com.google.guava:guava:33.3.1-android'     // ListenableFuture usado pelo CameraX em Java
+    implementation 'com.google.mlkit:barcode-scanning:17.3.0'
+
+    // --- Internet (Retrofit + OkHttp + Gson) ---
+    implementation 'com.squareup.retrofit2:retrofit:2.11.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.11.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
+    implementation 'com.google.code.gson:gson:2.11.0'
+
+    // --- Persistência local (Room) - usado na próxima etapa (progresso/pontuação) ---
+    implementation 'androidx.room:room-runtime:2.6.1'
+    annotationProcessor 'androidx.room:room-compiler:2.6.1'
+}
